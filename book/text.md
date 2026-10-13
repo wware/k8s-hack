@@ -103,33 +103,38 @@ to exist, it gets the same description applied to different infrastructure.
 That's the premise Kubernetes and every other modern deployment system is built
 on: a single source of truth that describes the desired state\index{desired
 state}, and machinery that reconciles actual state to match it. The rest of
-this book is, in a sense, unpacking what that reconciliation machinery actually
-does and why it's shaped the way it is. But the idea itself -- that there
-should be one canonical description of what's supposed to be running, and that
-the system should work to keep reality aligned with it -- is the load-bearing
-insight underneath everything else.
+this book is about reconciliation loops\index{reconciliation loop} -- what they
+are, why they work, and how to build systems around them. Every tool this book
+covers, from Ansible to Kubernetes to the custom reconciler in Part V, is really
+just a different implementation of the same core pattern: declare what should be
+true, observe what actually is true, and continuously close the gap between
+them.
 
 ### Describe, don't do
 
-Puppet\index{Puppet}, Chef\index{Chef}, and Ansible \index{Ansible} were the
+Puppet\index{Puppet}, Chef\index{Chef}, and Ansible\index{Ansible} were the
 first widely-adopted answer to this, and the shift they represent is worth
 naming precisely, because it's the same shift Kubernetes makes later, just at a
-smaller scope. The old workflow is a sequence of commands: SSH in, run this,
+larger scope. The old workflow is a sequence of commands: SSH in, run this,
 run that, check if it worked. A Puppet manifest or an Ansible playbook is a
 description of what the machine should look like -- this package installed,
 this file containing this content, this service running -- and the tool's job
 is to look at the machine, compare it to the description, and make only the
 changes needed to close the gap. Run the same playbook twice and the second run
 should do nothing, because the machine already matches the description. That
-property -- safe to reapply, because it only acts on the difference -- is the
-whole reason these tools were an improvement, and it's the same property
-Chapter 5 is going to name explicitly as a control loop\index{control loop}.
+property -- safe to reapply, because it only acts on the difference between
+desired and actual state -- is a reconciliation loop\index{reconciliation loop},
+and it's the central pattern this entire book is built around. Ansible's
+idempotent modules, Puppet's catalog compilation, Chef's convergence runs --
+different implementations, same underlying idea.
 
 It wasn't a complete fix. These tools still ran on a schedule, or on
 demand, not continuously, so drift could reopen between runs, and someone
-still had to remember to run them. But the core move -- write down what
-the machine should look like, then let a tool make it true -- is the same
-move every chapter after this one keeps making at a larger scope.
+still had to remember to run them. Kubernetes and GitOps close that gap by
+running the reconciliation loop continuously, not on demand. But the core move
+-- write down what the machine should look like, then let a tool make it true
+-- is the same move every chapter after this one keeps making at a larger scope,
+and reconciliation is the mechanism that makes it work.
 
 ### Physical servers to orchestrated containers, briefly
 
@@ -249,10 +254,18 @@ and why" always has an answer. A system where changes can still be made
 by hand, outside that record, has a permanent, unfixable gap between what
 the repository says and what's actually true -- and that gap is exactly
 where both Chapter 1's drift problem and this chapter's security problem
-live. Chapter 14 is going to spend real time on what happens once that gap
-gets automated away entirely, git no longer just describing infrastructure
-but actively defending it. Everything between here and there is really
-this same idea, worked out at increasing scale.
+live.
+
+The reconciliation loop is what closes that gap and keeps it closed.
+When a system continuously compares actual state against the version-controlled
+desired state and acts on the difference, unauthorized changes become visible
+immediately, not after someone thinks to audit for them. Manual drift gets
+corrected automatically, not when someone notices and files a ticket. Chapter 14
+is going to show this in action with ArgoCD's self-heal mode, where git actively
+defends infrastructure instead of just describing it. But the security benefit
+-- that continuous reconciliation makes unauthorized state impossible to hide --
+is the same whether the reconciler is Ansible on a cron job, Kubernetes'
+controllers watching etcd, or the custom reconciler Part V builds from scratch.
 
 # Part II -- Containers Before Orchestration
 

@@ -19,6 +19,8 @@ I'm interested in making this a book with reference to these repositories on Git
    - When the scale problem makes everything worse: cloud platforms and automated failure handling
    - Single source of truth as the missing piece: git as the canonical description
    - The rise of automation: Puppet/Chef/Ansible as the first wave of "describe, don't do"
+   - **Reconciliation loops as the book's central pattern**: Ansible's idempotent modules, Puppet's catalog compilation, and Kubernetes' controllers are all implementations of the same idea -- declare desired state, observe actual state, continuously close the gap
+   - Why Kubernetes advances the pattern: continuous reconciliation vs. on-demand
    - Brief history: physical servers → VMs → containers → orchestrated containers
    - **Repository Map**: how `k8s-hack`, `gitops-lab`, and `gitops_reconciler` relate, with suggested reading order
 
@@ -28,7 +30,8 @@ I'm interested in making this a book with reference to these repositories on Git
    - Manual changes = unaudited changes: no diff, no review, no rollback
    - Version-controlled infrastructure as a security control, not just a convenience
    - Principle of least surprise: if it's not in git, it shouldn't be running
-   - Preview of where this book is headed: version control as the spine connecting every chapter
+   - **Reconciliation loops as a security mechanism**: continuous comparison of actual vs. desired state makes unauthorized changes immediately visible, not just when someone thinks to audit
+   - Preview: Chapter 14's ArgoCD self-heal mode as git actively defending infrastructure
 
 ### Part II -- Containers Before Orchestration
 
