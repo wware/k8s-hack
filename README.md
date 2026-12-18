@@ -89,6 +89,7 @@ Once you've completed either track:
 - [LOGGING.md](LOGGING.md) - Structured logging and log aggregation
 - [AUTH.md](AUTH.md) - Authentication and authorization patterns
 - [GITOPS.md](GITOPS.md) - GitOps introduction (then go to gitops-lab)
+- [EXERCISES_3_TO_6_RESULTS.md](EXERCISES_3_TO_6_RESULTS.md) - Example run of Track A steps 3–6, with measured results and gotchas
 
 **Graduate to production patterns (gitops-lab):**
 - Deploy this same app with ArgoCD (GitOps)
@@ -128,6 +129,9 @@ Get started with Kubernetes in one command:
 ```
 
 This is the recommended first interaction - it shows you Kubernetes in action immediately.
+
+No minikube, or behind a TLS-intercepting proxy such as Zscaler? See
+[RUNNING_LOCALLY_K3D.md](RUNNING_LOCALLY_K3D.md) for the equivalent steps using k3d.
 
 ## Alternative: Local Development
 
